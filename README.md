@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PLP Assignment
 
-## Getting Started
+## Setup
 
-First, run the development server:
+npm install && npm run dev → http://localhost:3000
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## AI tools
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+DeepSeek (I needed to be faster)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Search and category
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Category buttons in `FilterBar.tsx` filter by `product.category`; "All" clears the filter. No page refresh.
+- Search input filters by `product.title` (case-insensitive). The two filters combine with `&&`.
+- Changing either filter resets `visibleCount` to 8 in the event handler.
 
-## Learn More
+## Loading / error / empty
 
-To learn more about Next.js, take a look at the following resources:
+- Loading: `if (loading)` branch in `page.tsx`.
+- Error: `if (error)` branch set from the fetch `catch`; `r.ok` check throws on HTTP failures.
+- Empty: `if (filtered.length === 0)` shows "No products found."
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Known limitations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Row size fixed at 4 logically; banner position not viewport-column-aware
+- Infinite scroll is client-side slicing (API has no offset param)
+- Banner hidden when filtered set is shorter than afterRow \* 4
